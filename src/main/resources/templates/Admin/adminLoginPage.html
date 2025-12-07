@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+    /* background: url(adminlogin.jpg); */
+    height: 100vh;
+}
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:rgb(220, 220, 255);
+}
+
+        .container {
+            box-sizing: border-box;
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* padding: 20px 100px;
+            margin-top: 100px; */
+        }
+
+
+        .contact-box {
+            max-width: 500px;
+            background-color:transparent;
+            padding: 25px 40px;
+            box-shadow: 0px 0px 19px 5px rgba(0, 0, 0, 0.379);
+            z-index: 2;
+        } 
+
+    
+
+        @media screen and (max-width: 880px) {
+            .contact-box2 {
+                grid-template-columns: 1fr;
+            }
+
+            .left {
+                height: 200px;
+            }
+
+            .example-2 {
+                margin-right: 120px;
+            }
+        }
+
+
+        .forms {
+            position: relative;
+            padding: 0 0 10px;
+            margin-bottom: 10px;
+            color: red;
+            font-size: 35px;
+        }
+
+        .forms:after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            height: 4px;
+            width: 50px;
+            border-radius: 2px;
+            background-color:violet;
+        }
+
+
+
+        textarea {
+            min-height: 110px;
+        }
+
+        .btn {
+            width: 50%;
+            padding: 0.5rem 1rem;
+            background-color:#7D1C4A;
+            color: #fff;
+            font-size: 1.1rem;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            transition: .3s;
+            flex-direction: column;
+            margin-left: 25%;
+            align-items: center;
+            justify-content: center;
+
+        }
+
+        .btn:hover {
+            background-color: #27ae60;
+        }
+
+
+
+
+
+        
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 5px 0;
+            border-bottom: 3px solid orange;
+            border-top: none;
+            border-right: none;
+            border-left: none;
+            /* border-radius: 10px; */
+            /* background-color: rgb(255, 234, 186); */
+            background: transparent;
+            color:black;
+            font-size: 20px;
+            font-weight: 600;
+            
+
+        }  
+        input:focus {
+            border-bottom: 4px solid orange; /* Keeps the same orange border */
+            outline: none; /* Prevents default browser outline */
+        }
+
+
+
+        label {
+            font-size: 20px;
+            margin-bottom:10px ;
+            color: orange;
+
+
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+       .er{
+       color:red;
+       }
+
+</style>
+<title>Insert title here</title>
+</head>
+<body>
+<div class="container">
+    <div class="admin-img">
+        <img width="400xp" height="400px" src="/image/adminlogin.jpg" alt="">
+    </div>
+
+    <div class="contact-box">
+          
+      
+        <h2 class="forms">Admin Login</h2>
+                
+                <br>
+            <form th:action="@{/Admin/loginPage}" method="post">
+
+                    <label for="username">UserName:</label>
+                    <input type="text" id="username" name="username" placeholder="username" >
+                    <br>
+                    <br>
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" placeholder="password">
+                                
+                    <br>
+                    <br>
+                  <div class="c1">
+                      <button type="submit" class="btn">Login</button>
+                  </div>
+                                  <p th:if="${error}" class="er" th:text="${error}"></p>
+                  
+            </form>
+       
+    </div>
+</div>
+</body>
+</html>

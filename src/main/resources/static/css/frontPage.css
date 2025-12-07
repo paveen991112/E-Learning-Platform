@@ -1,0 +1,232 @@
+
+body {
+    font-family: Arial, sans-serif;
+   /* background-color:#081b29; */
+    background: url("image/frontimage.png") no-repeat center center/cover;
+     
+}
+
+.navbar{
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    position: relative;
+    padding: 10px 30px 10px 30px;
+    z-index: 10;
+}
+
+.logo{
+    position: relative;
+    font-size: 35px;
+    color: #0A97B0;
+    text-decoration: none;
+    font-weight: 700;
+}
+.logo span{
+    color:whitesmoke;
+}
+.logo:hover{
+    color: white;
+}
+
+
+.navbar-nav a{
+    font-size: 20px;
+    font-weight: 600;
+    margin-left: 15px;
+    color:#FC8F54 !important;
+    transition: .3s;
+    /* border: 2px solid red; */
+    border-radius: 10px;
+    transition: .5s;
+  
+}
+
+.navbar-nav  a:hover {
+    /* color: rgb(109, 109, 255) !important; */
+    /* background:rgba(0, 204, 255,0.5); */
+    color: #219B9D !important;
+    transform: scale(.9);
+    text-decoration: underline;
+    box-shadow: rgba(0, 0, 0,0.5);
+    cursor: pointer;
+    
+}
+
+
+
+.hero {
+    height: 88vh;
+    display: flex;
+    align-items: last baseline;
+    justify-content: right;
+    text-align: start;
+    color: white;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.hero .container {
+    position: absolute;
+    z-index: 1;
+    /* border: 2px solid red; */
+    margin-left: 20px;
+    left: 0;
+    width: 600px;
+    
+   
+    
+}
+
+.container  .text-container {
+    font-size: 50px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    position: relative;
+    white-space: nowrap;
+    overflow: hidden;
+    text-align: left;
+    font-weight: bold;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    z-index: 2;
+    color:#D8C4B6;
+    width: 900px;
+    margin-top: 0px;
+ 
+}
+
+.char {
+    display: inline-block;
+    text-align: left;
+    opacity: 0;
+    transform: translateX(-20px);
+    animation: slideIn 0.5s forwards;
+
+}
+
+/* Keyframes for smooth left-to-right letter animation */
+@keyframes slideIn {
+    0% { opacity: 0; transform: translateX(-20px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+
+
+
+.hero p {
+    text-align: right;
+    font-family: cursive;
+    font-size: 1.1rem;
+    margin: 40px 0;
+    z-index: 1;
+    margin-left: 90px;
+    margin-top: 10px;
+}
+
+
+.hero-buttons h4{
+    /* border: 2px solid green; */
+    font-size: 30px;
+    font-family: monospace;
+    font-weight: 900;
+    
+   
+    padding: 20px;
+    text-align: center;
+    /* border-radius: 0px 60px 0px 60px; */
+}
+.hero-buttons .never{
+    
+    font-family: "Sacramento";
+    font-weight: 400;
+    font-size: 180px;
+    font-style: normal;
+    position: absolute;
+    right: 40px;
+    color:white;
+    top: 0;
+}
+.hero-buttons .stop{
+    
+    font-family: "Princess Sofia";
+    font-weight: 400;
+    font-size: 150px;
+
+    top: 120px;
+    right: 40px;
+    color: rgb(218, 24, 24);
+    position: absolute;
+}
+
+.hero-buttons .learn{
+    /* clip-path: polygon(50% 100%,100% 100%, 0% 0% ); */
+    /* border-radius: 0px 60px 0px 60px;
+    background-color: #184a45ff;
+    color: black; */
+    font-family: "Mystery Quest";
+    font-weight: 400;
+    font-size: 90px;
+    top: 250px;
+    right: 20px;
+    color: yellow;
+    position: absolute;
+    font-style: normal;
+}
+
+.hero-buttons .join-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    font-family: "Playwrite";
+    bottom: 180px;
+    right: 390px;
+    width: 160px;
+    height: 160px;
+    position: absolute;
+    clip-path: circle(50%);
+    background-color: #A35C7A; /* Button color */
+    color:rgba(0, 0, 0);
+    font-weight: bold;
+    text-decoration: none;
+    transition: .5s  ease-in-out;
+    animation: bounce 5s infinite;
+}
+
+/* Bounce animation */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0) ; }
+    25%,75% { transform: translateY(-50px)  }
+    50% {transform: translateY(10px);}
+}
+
+/* Hover effect */
+.hero-buttons .join-btn:hover {
+    background-color:#56021F;
+    color: #F4CCE9;
+    transform: scale(1.1) rotateX(180deg);
+    box-shadow: 0 0 15px rgba(0, 123, 255, 0.6);
+}
+
+
+
+.hero-buttons  a{
+    border-radius: 50px;
+    text-decoration: none;
+    color: wheat;
+    font-size: larger;
+    font-weight: bolder;
+    background-color: green;
+    margin-left: 40px;
+}

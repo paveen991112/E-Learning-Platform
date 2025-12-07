@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Details </title>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <style>
+        /* General Styles */
+
+
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html{
+    scroll-behavior:smooth;
+}
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0e0e0e;
+    color: white;
+    margin: 0;
+    padding: 20px;
+}
+
+
+section{
+  height: max-content;
+  /* border: 2px solid red; */
+}
+  header{
+    /* border: 2px solid violet; */
+
+    position: fixed;
+    overflow: hidden;
+    top: 0;
+    width: 100%;
+   left: 0;
+    box-shadow: 0px 0px 8px 0px;
+    z-index: 100;
+  }
+  .navbar{
+    background-color:white ;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    position: relative;
+    padding: 10px 30px 10px 30px;
+    z-index: 10;
+   
+    
+}
+
+.logo{
+    position: relative;
+    font-size: 33px;
+    color: grey;
+    text-decoration: none;
+    font-weight: 700;
+}
+.logo span{
+    color:whitesmoke;
+}
+.logo:hover{
+    color: black;
+    text-decoration: none;
+}
+
+
+
+.navbar-nav a{
+    font-size: 20px;
+    font-weight: 600;
+    margin-left: 15px;
+    color:black !important;
+    transition: .3s;
+    /* border: 2px solid red; */
+    border-radius: 10px;
+    transition: .5s;
+  
+}
+
+.navbar-nav  a:hover {
+    /* color: rgb(109, 109, 255) !important; */
+    background:rgb(220, 220, 220);
+    color: black !important;
+    transform: scale(.9);
+    box-shadow: rgba(0, 0, 0,0.5);
+    cursor: pointer;
+}
+
+
+
+/* End of Navbar */
+
+/* Container */
+.sub-container {
+    max-width: 1200px;
+    /* border: 2px solid red; */
+    margin:80px 0px 10px 50px;
+}
+
+
+
+/* Course Header */
+.course-header {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 20px;
+}
+
+/* Course Information */
+.course-info h1 {
+    font-size: 40px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #D70654;
+    margin-bottom: 10px;
+}
+.course-info .description{
+    color: #FFAB5B;
+    font-family: cursive;
+    font-size: 20px;
+    text-align: justify;
+    padding: 5px;
+}
+.creator{
+    color: #C14600 !important;
+}
+.creator a {
+    color: #5C7285;
+    text-decoration: none;
+}
+
+.creator a:hover {
+    text-decoration: underline;
+}
+.leactures{
+    color: #F6FCDF;
+    font-size: 20px;
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+}
+.update-info {
+    font-size: 14px;
+    color: #B771E5;
+}
+
+/* Rating */
+.rating {
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* Course Preview */
+.course-img{
+    position: relative;
+
+}
+.course-preview {
+    width: 450px;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+.course-preview:hover  img{
+    transform: scale(1.05);
+    
+
+}
+.course-preview:hover .play-button{
+    display: block;
+}
+
+.course-preview img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+
+
+transition: all .3s ease-in;
+
+}
+
+
+.play-button {
+    position: absolute;
+    display:none;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    overflow: hidden;
+    font-size: 16px;
+    transition: all .3s ease-in;
+}
+.play-button::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0) 100%);
+    transition: left 0.6s ease-in-out;
+}
+.play-button:hover::after {
+    left: 100%;
+} 
+.play-button:hover {
+    background: rgba(0, 0, 0, 0.9);
+
+}
+
+
+/* Pricing Section */
+.pricing-section {
+    background: #1d1d1d;
+    position: absolute;
+    padding: 20px;
+    width: 400px;
+    right: 40px;
+    bottom: 40px;
+    border-radius: 10px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.price {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ff4c4c;
+}
+
+.original-price {
+    text-decoration: line-through;
+    color: #bbb;
+    margin-left: 10px;
+}
+
+.discount {
+    color: #ffcc00;
+}
+
+.limited-time {
+    color: #ffcc00;
+    position: absolute;
+    left: 43%;
+    bottom: 100px;
+    font-size: 18px;
+    margin: 5px 0;
+    display: inline-block;
+    animation: bounce 2s infinite ease-in-out;
+}
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(15px);
+        color: rgb(83, 168, 83);
+    }
+    75%{
+        transform: translateY(10px);
+        color: red;
+    }
+    50% {
+        transform: translateY(-10px);
+        color: #B1F0F7;
+    }
+}
+
+
+/* Enroll Button */
+
+.btn-box{
+    width: 350px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    /* border: 2px solid red; */
+}
+
+.btn-box a {
+    position: relative;
+    display: inline-flex;
+    text-decoration: none;
+    width: 150px;
+    height: 100%;
+    background: #00abf0;
+    border: 2px solid #00abf0;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #081b29;
+    font-family:Arial, Helvetica, sans-serif;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    overflow: hidden;
+    transition: .5s;
+}
+.btn-box a:hover{
+    color: #00abf0;
+}
+.btn-box a:nth-child(2){
+    background: transparent;
+    color: #00abf0;
+} 
+
+.btn-box a:nth-child(2)::before{
+    background: #00abf0;
+}
+.btn-box a:nth-child(2):hover{
+   color: #081b29;
+}
+.btn-box a::before{
+    content:'';
+    position: absolute;
+    top: 0;
+    left: 0;
+    background:#1d1d1d;
+    width: 0;
+    height: 100%;
+    z-index: -1;
+    transition: .5s;
+}
+.btn-box a:hover::before{
+    width: 100%;
+    
+}
+
+
+
+ /* Modal styles */
+ .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            position: relative;
+            width: 80%;
+            max-width: 800px;
+            background: black;
+            border-radius: 10px;
+            overflow: hidden;
+            height:400px;
+        }
+
+        .modal video {
+            width: 90%;
+            height: 400px;
+        }
+
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 30px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+
+    </style>
+</head>
+<body>
+
+<!-- start of navbar -->
+<header>
+    <nav class="navbar navbar-expand-lg navbar-light ">
+      <a class="logo" th:href="@{/home}">Infinity<span style="color:rgb(31,29,13)">Learn</span>♾️🎓<span >..</span></a>
+        <div class="navbar-nav" style=" margin-left: 350px;">
+          <a class="nav-link active" aria-current="page" href="/home">Home</a>
+          <a class="nav-link" href="#about">About</a>
+          <a class="nav-link" th:href="@{/courses}">Courses</a>
+          <a class="nav-link" href="#service">Service</a>
+          <a class="nav-link" href="#port">Contact</a>
+          <!-- <a class="nav-link" href="#contact">Join Us</a> -->
+          <!-- <a class="nav-link" th:href="@{/cart}"><img src="cart.png" alt=""></a> -->
+          <i class='bx bx-menu'></i>
+          <i class='bx bx-x'></i>
+        </div>
+        
+  </nav>
+</header>
+<section>
+    <div class="sub-container">
+   
+        <!-- Course Title Section -->
+        <div class="course-header">
+            <div class="course-info">
+                <h1 th:text="${course.title}"></h1>
+                <p class="description"><span th:text="${course.description}"></span></p>
+                <p class="creator">Created by <a href="#"><span th:text="${course.author}"></span></a></p>
+                <p class="leactures">Total Leactures: <span  th:text="${course.lesson}"></span></p>
+                <p class="update-info">📅 Last updated 2/2025 | 🌍 English, Indonesian [Auto], Korean [Auto]</p>
+                <p class="limited-time">⏳ <span>5 hours left at this price!</span></p>
+                <div class="rating">
+                    ⭐ 4.2 (1,759 ratings) | 📚 122,478 learners
+                </div>
+               
+            </div>
+
+            <!-- Course Preview Section -->
+        <div class="course-img">
+            <div class="course-preview " onclick="openModal()">
+              <img  th:src="@{'/image/' + ${course.imageUrl}}" alt="Course Preview">
+                <div  class="play-button" >▶ Preview this course</div>
+            </div>
+        </div>
+
+            <!-- Modal for Video -->
+            <div id="videoModal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal()">&times;</span>
+                    <video id="courseVideo" controls>
+                        <source th:src="@{'/video/' + ${course.videoUrl}}"  type="video/mp4">
+                      
+                    </video>
+                  </div>
+            </div>
+
+             <!-- Pricing Section -->
+            <div class="pricing-section ">
+                <p class="price">₹<span id="discounted-price" th:text="${course.price}"></span> <span  class="original-price" id="original-price">₹3,099</span> <span class="discount" id="discount-percentage"></span></p>
+                
+                <div class="btn-box">
+                    <!--  <button th:href="@{/payment?price={price}(price=${course.price})}" class="enroll-btn">Buy now</button> -->
+                   <!--  <button class="enroll-btn" 
+					      th:attr="onclick='window.location.href=\'/payment?price=' + ${course.price} + '\''">
+					    Enroll Now
+					</button>  -->
+					<!-- <button class="enroll-btn" 
+						    th:attr="onclick='window.location.href=\'/payment/id ' + ${course.id} + '\''">
+						    Enroll Now
+						</button> -->
+				<a href="#" class="btn view-btn" data-text="Enroll now " th:href="@{/payment/{id}(id=${course.id})}">Enroll Now </a>
+                    
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+        <script>
+            function openModal() {
+                document.getElementById("videoModal").style.display = "flex";
+            }
+    
+            function closeModal() {
+                document.getElementById("videoModal").style.display = "none";
+                document.getElementById("courseVideo").pause();  // Stop video when closing
+            }
+
+
+            function calculateDiscount() {
+                let originalPrice = parseFloat(document.getElementById("original-price").innerText.replace("₹", "").replace(",", ""));
+                let discountedPrice = parseFloat(document.getElementById("discounted-price").innerText.replace("₹", "").replace(",", ""));
+
+                if (!isNaN(originalPrice) && !isNaN(discountedPrice) && originalPrice > discountedPrice) {
+                    let discount = ((originalPrice - discountedPrice) / originalPrice) * 100;
+                    document.getElementById("discount-percentage").innerText = Math.round(discount) + "% off";
+                } else {
+                    document.getElementById("discount-percentage").innerText = "";
+                }
+            }
+
+            window.onload = calculateDiscount;
+        </script>
+       
+
+
+</body>
+</html>
